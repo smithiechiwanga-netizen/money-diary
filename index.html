@@ -4,77 +4,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>Money Diary.Ben K</title>
+<meta name="theme-color" content="#080d18">
+<title>THIRTEENELEVEN MONEY DIARY</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root {
-  --bg:#0b1120; --panel:#151f32; --blue:#0aadee;
-  --text:#f4f7fb; --muted:#9ba9bd; --green:#22c785;
-  --red:#ff6174; --border:#28364c;
+  --bg:#080d18;
+  --panel:#111b2d;
+  --panel2:#17243a;
+  --blue:#0aadee;
+  --text:#f4f7fb;
+  --muted:#91a1b8;
+  --green:#22c785;
+  --red:#ff6174;
+  --border:#25354e;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{background:#111b2c;padding:20px;
-border-bottom:1px solid var(--border)}
+header{
+  background:linear-gradient(135deg,#111c30,#0b1424);
+  padding:22px 0;border-bottom:1px solid var(--border);
+}
 .container{width:min(1100px,94%);margin:auto}
-.brand{font-size:22px;font-weight:bold}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px}
 .brand span{color:var(--blue)}
-.subtitle{color:var(--muted);font-size:12px;margin-top:6px}
-nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-nav button,.secondary{background:#202d42;color:white;
-border:1px solid var(--border);padding:10px 15px;border-radius:8px}
-nav button.active,.primary{background:var(--blue);
-color:#061522;border:0;font-weight:bold}
-main{padding:24px 0 50px}
+.subtitle{color:var(--muted);font-size:12px;margin-top:7px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav button,.secondary{
+  background:var(--panel2);color:white;
+  border:1px solid var(--border);
+  padding:11px 14px;border-radius:9px;
+}
+nav button.active,.primary{
+  background:var(--blue);color:#061522;
+  border:0;font-weight:bold;
+}
+main{padding:25px 0 45px}
 h2{font-size:21px;margin:0 0 18px}
-h3{font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--panel);padding:19px;border:1px solid var(--border);
-border-radius:13px;margin-bottom:15px}
+h3{font-size:16px;margin-top:0}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
+}
+.card{
+  background:linear-gradient(145deg,var(--panel),#0e1727);
+  padding:19px;border:1px solid var(--border);
+  border-radius:14px;margin-bottom:15px;
+}
 .stat-label{color:var(--muted);font-size:13px}
-.stat{font-size:25px;font-weight:bold;margin-top:12px;overflow-wrap:anywhere}
-.green{color:var(--green)} .red{color:var(--red)}
+.stat{
+  font-size:24px;font-weight:bold;margin-top:12px;
+  overflow-wrap:anywhere;
+}
+.green{color:var(--green)}
+.red{color:var(--red)}
 .blue{color:var(--blue)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
-input,select{width:100%;background:#0d1728;color:white;
-border:1px solid var(--border);padding:13px;border-radius:8px;
-outline:none}
+.form-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:13px;
+}
+label{
+  display:block;color:var(--muted);
+  font-size:13px;margin-bottom:7px;
+}
+input,select{
+  width:100%;background:#0b1424;color:white;
+  border:1px solid var(--border);
+  padding:13px;border-radius:9px;outline:none;
+}
 input:focus,select:focus{border-color:var(--blue)}
 .field{margin-bottom:14px}
-.primary{padding:13px 18px;border-radius:8px;width:100%}
-.secondary{padding:9px 12px}
-.transaction{display:flex;justify-content:space-between;gap:12px;
-align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.primary{
+  padding:13px 18px;border-radius:9px;width:100%;
+}
+.secondary{padding:10px 13px}
+button:disabled{opacity:.6;cursor:not-allowed}
+.transaction{
+  display:flex;justify-content:space-between;gap:12px;
+  align-items:center;padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
 .transaction:last-child{border:0}
-.transaction small{display:block;color:var(--muted);margin-top:5px}
+.transaction small{
+  display:block;color:var(--muted);margin-top:5px;
+  line-height:1.5;
+}
 .amount{font-weight:bold;white-space:nowrap}
 .hidden{display:none!important}
-.notice{padding:12px;border-radius:8px;background:#172c40;
-color:#b8e8ff;font-size:13px;margin-bottom:15px}
+.notice{
+  padding:13px;border-radius:9px;
+  background:#10283b;color:#b8e8ff;
+  font-size:13px;margin-bottom:15px;
+}
 #message{margin:12px 0;font-size:13px;line-height:1.5}
 .empty{text-align:center;color:var(--muted);padding:25px}
-.auth{max-width:420px;margin:55px auto}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(max-width:650px){
-.grid{grid-template-columns:1fr 1fr}
-.form-grid{grid-template-columns:1fr}
-.stat{font-size:20px}
-.transaction{align-items:flex-start}
+.auth{max-width:430px;margin:45px auto}
+footer{
+  text-align:center;color:var(--muted);
+  font-size:12px;padding:25px;
 }
-@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.report-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap;
+}
+.report-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.filter-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+@media(max-width:650px){
+  .grid{grid-template-columns:1fr 1fr}
+  .form-grid,.filter-grid{grid-template-columns:1fr}
+  .stat{font-size:19px}
+  .transaction{align-items:flex-start}
+  .brand{font-size:19px}
+}
+@media(max-width:380px){
+  .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="container">
-  <div class="brand">MONEY <span>DIARY</span></div>
-  <div class="subtitle">BEN K · PERSONAL FINANCE MANAGER</div>
+  <div class="brand">THIRTEENELEVEN <span>MONEY DIARY</span></div>
+  <div class="subtitle">PERSONAL FINANCE MANAGER</div>
+
   <nav id="navigation" class="hidden">
     <button class="active" data-page="dashboard">Dashboard</button>
     <button data-page="add">Add transaction</button>
@@ -88,60 +151,82 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <main class="container">
 
 <section id="authPage" class="auth card">
-  <h2>Welcome to Money Diary</h2>
-  <p class="subtitle">Manage your money. Understand your progress.</p>
+  <h2>Welcome to THIRTEENELEVEN</h2>
+  <p class="subtitle">Your money. Your records. Your progress.</p>
+
   <div id="authMessage"></div>
+
   <div class="field">
     <label>Email address</label>
     <input id="email" type="email" placeholder="Your email address">
   </div>
+
   <div class="field">
     <label>Password</label>
-    <input id="password" type="password" placeholder="At least 6 characters">
+    <input id="password" type="password" placeholder="Your password">
   </div>
+
   <button class="primary" id="login">Login</button>
   <button class="secondary" id="signup" style="width:100%;margin-top:10px">
     Create account
   </button>
+
   <p class="subtitle">Your financial records are protected by your account.</p>
 </section>
 
 <section id="appPage" class="hidden">
 
+<!-- DASHBOARD -->
 <div id="dashboard" class="page">
-  <h2>Financial Overview</h2>
-  <div class="notice">Welcome to your personal Money Diary. All amounts are in Malawi Kwacha (MWK).</div>
+
+  <h2>Financial Dashboard</h2>
+
+  <div class="notice">
+    Welcome to your Money Diary. All amounts are in Malawi Kwacha (MWK).
+  </div>
+
   <div class="grid">
     <div class="card">
       <div class="stat-label">Total Income</div>
       <div class="stat green" id="incomeTotal">MWK 0</div>
     </div>
+
     <div class="card">
       <div class="stat-label">Total Expenses</div>
       <div class="stat red" id="expenseTotal">MWK 0</div>
     </div>
+
     <div class="card">
       <div class="stat-label">Remaining Balance</div>
       <div class="stat blue" id="balanceTotal">MWK 0</div>
     </div>
   </div>
+
   <div class="card">
-    <h3>This Month</h3>
+    <h3>This Month's Balance</h3>
     <div class="stat blue" id="monthBalance">MWK 0</div>
-    <p class="subtitle">Income minus expenses recorded this month</p>
+    <p class="subtitle">Income minus expenses recorded this month.</p>
   </div>
+
   <div class="card">
     <h3>Recent Transactions</h3>
     <div id="recentTransactions"></div>
   </div>
+
 </div>
 
+<!-- ADD TRANSACTION -->
 <div id="add" class="page hidden">
+
   <h2>Add Transaction</h2>
+
   <div class="card">
     <div id="transactionMessage"></div>
+
     <form id="transactionForm">
+
       <div class="form-grid">
+
         <div class="field">
           <label>Transaction type</label>
           <select id="type" required>
@@ -149,14 +234,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
             <option value="expense">Expense</option>
           </select>
         </div>
+
         <div class="field">
           <label>Amount (MWK)</label>
-          <input id="amount" type="number" min="0.01" step="0.01" required placeholder="e.g. 50000">
+          <input id="amount" type="number" min="0.01"
+            step="0.01" required placeholder="e.g. 50000">
         </div>
+
         <div class="field">
           <label>Description</label>
-          <input id="title" maxlength="100" required placeholder="e.g. Video editing job">
+          <input id="title" maxlength="100" required
+            placeholder="e.g. Video editing job">
         </div>
+
         <div class="field">
           <label>Category</label>
           <select id="category" required>
@@ -175,142 +265,265 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
             <option>Other</option>
           </select>
         </div>
+
         <div class="field">
-          <label>Date</label>
+          <label>Transaction date</label>
           <input id="date" type="date" required>
         </div>
+
         <div class="field">
           <label>Notes (optional)</label>
-          <input id="notes" maxlength="500" placeholder="Additional details">
+          <input id="notes" maxlength="500"
+            placeholder="Additional details">
         </div>
+
       </div>
-      <button class="primary" type="submit" id="saveTransaction">Save transaction</button>
+
+      <button class="primary" type="submit" id="saveTransaction">
+        Save transaction
+      </button>
+
     </form>
   </div>
 </div>
 
+<!-- HISTORY -->
 <div id="history" class="page hidden">
+
   <h2>Transaction History</h2>
+
   <div class="card">
+
     <div class="field">
       <label>Search transactions</label>
       <input id="search" placeholder="Search description or category">
     </div>
-    <div class="field">
-      <label>Filter type</label>
-      <select id="filter">
-        <option value="all">All transactions</option>
-        <option value="income">Income only</option>
-        <option value="expense">Expenses only</option>
-      </select>
+
+    <div class="filter-grid">
+
+      <div class="field">
+        <label>Transaction type</label>
+        <select id="filter">
+          <option value="all">All transactions</option>
+          <option value="income">Income only</option>
+          <option value="expense">Expenses only</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>From date</label>
+        <input id="fromDate" type="date">
+      </div>
+
+      <div class="field">
+        <label>To date</label>
+        <input id="toDate" type="date">
+      </div>
+
     </div>
-    <div id="allTransactions"></div>
+
+    <button class="secondary" id="clearFilters">
+      Clear filters
+    </button>
+
+    <div id="allTransactions" style="margin-top:15px"></div>
+
   </div>
 </div>
 
+<!-- REPORTS -->
 <div id="reports" class="page hidden">
+
   <h2>Financial Reports</h2>
+
   <div class="card">
-    <label>Select month</label>
-    <input type="month" id="reportMonth">
+
+    <label>Report period</label>
+    <select id="reportMode">
+      <option value="month">Monthly report</option>
+      <option value="year">Yearly report</option>
+    </select>
+
+    <div class="field" id="monthField" style="margin-top:15px">
+      <label>Select month</label>
+      <input type="month" id="reportMonth">
+    </div>
+
+    <div class="field hidden" id="yearField" style="margin-top:15px">
+      <label>Select year</label>
+      <select id="reportYear"></select>
+    </div>
+
   </div>
-  <div class="grid">
-    <div class="card">
-      <div class="stat-label">Monthly Income</div>
-      <div class="stat green" id="reportIncome">MWK 0</div>
-    </div>
-    <div class="card">
-      <div class="stat-label">Monthly Expenses</div>
-      <div class="stat red" id="reportExpense">MWK 0</div>
-    </div>
-    <div class="card">
-      <div class="stat-label">Net Balance</div>
-      <div class="stat blue" id="reportBalance">MWK 0</div>
-    </div>
-  </div>
+
   <div class="card">
-    <h3>Export your records</h3>
-    <p class="subtitle">Download your transactions as a CSV spreadsheet.</p>
-    <button class="primary" id="export">Download CSV</button>
+    <div class="report-heading">
+      <h3 id="reportTitle">Monthly Summary</h3>
+      <span class="subtitle">MWK</span>
+    </div>
+
+    <div class="grid">
+
+      <div>
+        <div class="stat-label">Income</div>
+        <div class="stat green" id="reportIncome">MWK 0</div>
+      </div>
+
+      <div>
+        <div class="stat-label">Expenses</div>
+        <div class="stat red" id="reportExpense">MWK 0</div>
+      </div>
+
+      <div>
+        <div class="stat-label">Net Balance</div>
+        <div class="stat blue" id="reportBalance">MWK 0</div>
+      </div>
+
+    </div>
   </div>
+
+  <div class="card">
+    <h3>Report Transactions</h3>
+    <div id="reportTransactions"></div>
+  </div>
+
+  <div class="card">
+    <h3>Save Your Reports</h3>
+    <p class="subtitle">
+      Save your selected monthly or yearly financial report as an image.
+    </p>
+
+    <div class="report-actions">
+      <button class="primary" id="saveImage">
+        Save as Image
+      </button>
+
+      <button class="secondary" id="export">
+        Download CSV
+      </button>
+    </div>
+
+    <p class="subtitle" id="exportMessage"></p>
+  </div>
+
 </div>
 
 </section>
 </main>
 
-<footer>Money Diary.Ben K · Your money, your records.</footer>
+<footer>THIRTEENELEVEN MONEY DIARY · Your money, your records.</footer>
 
 <script>
+/* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://bgqkboznintfdsaahxdl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_BvqTZzzzVAqzKTNxOHK-pA_uxuAWVxo";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 let transactions = [];
 let currentUser = null;
 
 const $ = id => document.getElementById(id);
+
 const money = n => "MWK " + Number(n || 0).toLocaleString("en-US", {
   maximumFractionDigits:2
 });
 
-function today() {
+function today(){
   const d = new Date();
-  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),
-    String(d.getDate()).padStart(2,"0")].join("-");
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
 }
-function currentMonth() {
+
+function currentMonth(){
   return today().slice(0,7);
 }
-function showMessage(id,text,error=false) {
-  $(id).textContent = text;
-  $(id).style.color = error ? "#ff8290" : "#22c785";
-}
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
 }
-function sum(items,type) {
-  return items.filter(t=>t.type===type)
+
+function sum(items,type){
+  return items
+    .filter(t=>t.type===type)
     .reduce((total,t)=>total+Number(t.amount),0);
 }
-function showAuth() {
+
+function showMessage(id,text,error=false){
+  $(id).textContent=text;
+  $(id).style.color=error?"#ff8290":"#22c785";
+}
+
+function showAuth(){
   $("authPage").classList.remove("hidden");
   $("appPage").classList.add("hidden");
   $("navigation").classList.add("hidden");
 }
-function showApp() {
+
+function showApp(){
   $("authPage").classList.add("hidden");
   $("appPage").classList.remove("hidden");
   $("navigation").classList.remove("hidden");
+
   $("date").value=today();
   $("reportMonth").value=currentMonth();
+
+  populateYears();
   loadTransactions();
 }
-async function authenticate(action) {
+
+/* AUTHENTICATION */
+async function authenticate(action){
+
   const email=$("email").value.trim();
   const password=$("password").value;
-  if(!email || password.length<6) {
-    showMessage("authMessage","Enter a valid email and password of at least 6 characters.",true);
+
+  if(!email || password.length<6){
+    showMessage(
+      "authMessage",
+      "Enter a valid email and password of at least 6 characters.",
+      true
+    );
     return;
   }
+
   showMessage("authMessage","Please wait...");
-  try {
+
+  try{
     const result=action==="signup"
       ? await db.auth.signUp({email,password})
       : await db.auth.signInWithPassword({email,password});
+
     if(result.error) throw result.error;
-    if(action==="signup" && !result.data.session) {
-      showMessage("authMessage","Account created. Check your email to confirm your account before logging in.");
+
+    if(action==="signup" && !result.data.session){
+      showMessage(
+        "authMessage",
+        "Account created. Check your email to confirm your account."
+      );
       return;
     }
+
     currentUser=result.data.user;
     showApp();
-  } catch(e) {
+
+  }catch(e){
     showMessage("authMessage",e.message,true);
   }
 }
+
 $("login").onclick=()=>authenticate("login");
 $("signup").onclick=()=>authenticate("signup");
 
@@ -321,65 +534,114 @@ $("logout").onclick=async()=>{
   showAuth();
 };
 
-async function loadTransactions() {
-  if(!currentUser) return;
-  const {data,error}=await db.from("transactions")
-    .select("*").order("transaction_date",{ascending:false})
+/* LOAD TRANSACTIONS */
+async function loadTransactions(){
+
+  if(!currentUser)return;
+
+  const {data,error}=await db
+    .from("transactions")
+    .select("*")
+    .order("transaction_date",{ascending:false})
     .order("created_at",{ascending:false});
-  if(error) {
+
+  if(error){
     alert("Could not load transactions: "+error.message);
     return;
   }
+
   transactions=data||[];
+  populateYears();
   render();
 }
-function transactionHTML(t) {
+
+/* TRANSACTION DISPLAY */
+function transactionHTML(t){
+
   const sign=t.type==="income"?"+":"−";
   const color=t.type==="income"?"green":"red";
-  return `<div class="transaction">
-    <div><strong>${escapeHTML(t.title)}</strong>
-    <small>${escapeHTML(t.category)} · ${escapeHTML(t.transaction_date)}</small>
+
+  return `
+    <div class="transaction">
+      <div>
+        <strong>${escapeHTML(t.title)}</strong>
+        <small>
+          ${escapeHTML(t.category)} · ${escapeHTML(t.transaction_date)}
+        </small>
+      </div>
+
+      <div style="text-align:right">
+        <div class="amount ${color}">
+          ${sign}${money(t.amount)}
+        </div>
+
+        <button class="secondary"
+          style="margin-top:7px"
+          onclick="deleteTransaction('${escapeHTML(t.id)}')">
+          Delete
+        </button>
+      </div>
     </div>
-    <div style="text-align:right">
-    <div class="amount ${color}">${sign}${money(t.amount)}</div>
-    <button class="secondary" style="margin-top:7px"
-    onclick="deleteTransaction('${t.id}')">Delete</button>
-    </div></div>`;
+  `;
 }
-function render() {
+
+/* DASHBOARD */
+function render(){
+
   const income=sum(transactions,"income");
   const expense=sum(transactions,"expense");
+
   $("incomeTotal").textContent=money(income);
   $("expenseTotal").textContent=money(expense);
   $("balanceTotal").textContent=money(income-expense);
 
-  const month=transactions.filter(t=>t.transaction_date.startsWith(currentMonth()));
-  $("monthBalance").textContent=money(sum(month,"income")-sum(month,"expense"));
+  const month=transactions.filter(t=>
+    t.transaction_date.startsWith(currentMonth())
+  );
+
+  $("monthBalance").textContent=money(
+    sum(month,"income")-sum(month,"expense")
+  );
 
   $("recentTransactions").innerHTML=transactions.length
     ? transactions.slice(0,5).map(transactionHTML).join("")
-    : '<div class="empty">No transactions yet. Start by recording your first income or expense.</div>';
+    : '<div class="empty">No transactions yet. Record your first income or expense.</div>';
 
   renderHistory();
   renderReport();
 }
-async function deleteTransaction(id) {
-  if(!confirm("Delete this transaction permanently?")) return;
-  const {error}=await db.from("transactions").delete().eq("id",id);
-  if(error) {
+
+/* DELETE TRANSACTION */
+async function deleteTransaction(id){
+
+  if(!confirm("Delete this transaction permanently?"))return;
+
+  const {error}=await db
+    .from("transactions")
+    .delete()
+    .eq("id",id);
+
+  if(error){
     alert(error.message);
     return;
   }
+
   await loadTransactions();
 }
+
 window.deleteTransaction=deleteTransaction;
 
+/* SAVE TRANSACTION */
 $("transactionForm").onsubmit=async e=>{
+
   e.preventDefault();
-  if(!currentUser) return;
+
+  if(!currentUser)return;
+
   const button=$("saveTransaction");
   button.disabled=true;
   button.textContent="Saving...";
+
   const record={
     user_id:currentUser.id,
     type:$("type").value,
@@ -387,91 +649,407 @@ $("transactionForm").onsubmit=async e=>{
     title:$("title").value.trim(),
     category:$("category").value,
     transaction_date:$("date").value,
-    notes:$("notes").value.trim() || null
+    notes:$("notes").value.trim()||null
   };
-  try {
-    const {error}=await db.from("transactions").insert(record);
-    if(error) throw error;
-    showMessage("transactionMessage","Transaction saved successfully!");
+
+  try{
+
+    const {error}=await db
+      .from("transactions")
+      .insert(record);
+
+    if(error)throw error;
+
+    showMessage(
+      "transactionMessage",
+      "Transaction saved successfully!"
+    );
+
     $("transactionForm").reset();
     $("date").value=today();
+
     await loadTransactions();
-  } catch(err) {
-    showMessage("transactionMessage",err.message,true);
-  } finally {
+
+  }catch(err){
+
+    showMessage(
+      "transactionMessage",
+      err.message,
+      true
+    );
+
+  }finally{
+
     button.disabled=false;
     button.textContent="Save transaction";
+
   }
 };
 
-function renderHistory() {
+/* HISTORY AND DATE FILTERS */
+function renderHistory(){
+
   const q=$("search").value.toLowerCase();
   const type=$("filter").value;
-  const filtered=transactions.filter(t=>
-    (type==="all"||t.type===type) &&
-    (t.title.toLowerCase().includes(q)||t.category.toLowerCase().includes(q))
-  );
+  const from=$("fromDate").value;
+  const to=$("toDate").value;
+
+  const filtered=transactions.filter(t=>{
+
+    const matchesType=type==="all"||t.type===type;
+
+    const matchesSearch=
+      String(t.title||"").toLowerCase().includes(q)||
+      String(t.category||"").toLowerCase().includes(q);
+
+    const matchesFrom=!from||t.transaction_date>=from;
+    const matchesTo=!to||t.transaction_date<=to;
+
+    return matchesType&&matchesSearch&&matchesFrom&&matchesTo;
+
+  });
+
   $("allTransactions").innerHTML=filtered.length
     ? filtered.map(transactionHTML).join("")
     : '<div class="empty">No matching transactions found.</div>';
 }
-function renderReport() {
-  const month=$("reportMonth").value || currentMonth();
-  const items=transactions.filter(t=>t.transaction_date.startsWith(month));
-  const income=sum(items,"income");
-  const expense=sum(items,"expense");
-  $("reportIncome").textContent=money(income);
-  $("reportExpense").textContent=money(expense);
-  $("reportBalance").textContent=money(income-expense);
-}
+
 $("search").oninput=renderHistory;
 $("filter").onchange=renderHistory;
-$("reportMonth").onchange=renderReport;
+$("fromDate").onchange=renderHistory;
+$("toDate").onchange=renderHistory;
 
-$("export").onclick=()=>{
-  const rows=[["Date","Type","Description","Category","Amount","Notes"],
-    ...transactions.map(t=>[
-      t.transaction_date,t.type,t.title,t.category,t.amount,t.notes||""
-    ])];
-  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
-  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="money-diary-transactions.csv";
-  a.click();
-  URL.revokeObjectURL(url);
+$("clearFilters").onclick=()=>{
+  $("search").value="";
+  $("filter").value="all";
+  $("fromDate").value="";
+  $("toDate").value="";
+  renderHistory();
 };
 
+/* MONTH AND YEAR SELECTORS */
+function populateYears(){
+
+  const years=new Set([new Date().getFullYear()]);
+
+  transactions.forEach(t=>{
+    const y=Number(t.transaction_date.slice(0,4));
+    if(y)years.add(y);
+  });
+
+  const selected=$("reportYear").value;
+
+  $("reportYear").innerHTML=[...years]
+    .sort((a,b)=>b-a)
+    .map(y=>`<option value="${y}">${y}</option>`)
+    .join("");
+
+  if(selected&&years.has(Number(selected))){
+    $("reportYear").value=selected;
+  }
+}
+
+/* REPORT CALCULATIONS */
+function getReportTransactions(){
+
+  if($("reportMode").value==="year"){
+
+    const year=$("reportYear").value;
+
+    return transactions.filter(t=>
+      t.transaction_date.startsWith(year)
+    );
+
+  }
+
+  const month=$("reportMonth").value||currentMonth();
+
+  return transactions.filter(t=>
+    t.transaction_date.startsWith(month)
+  );
+}
+
+function renderReport(){
+
+  const mode=$("reportMode").value;
+
+  $("monthField").classList.toggle("hidden",mode!=="month");
+  $("yearField").classList.toggle("hidden",mode!=="year");
+
+  const items=getReportTransactions();
+
+  const income=sum(items,"income");
+  const expense=sum(items,"expense");
+  const balance=income-expense;
+
+  $("reportIncome").textContent=money(income);
+  $("reportExpense").textContent=money(expense);
+  $("reportBalance").textContent=money(balance);
+
+  if(mode==="year"){
+    $("reportTitle").textContent="Yearly Summary · "+$("reportYear").value;
+  }else{
+    $("reportTitle").textContent="Monthly Summary · "+$("reportMonth").value;
+  }
+
+  $("reportTransactions").innerHTML=items.length
+    ? items.map(transactionHTML).join("")
+    : '<div class="empty">No transactions recorded for this period.</div>';
+
+}
+
+$("reportMode").onchange=renderReport;
+$("reportMonth").onchange=renderReport;
+$("reportYear").onchange=renderReport;
+
+/* CSV EXPORT */
+$("export").onclick=()=>{
+
+  const items=getReportTransactions();
+
+  const rows=[
+    ["Date","Type","Description","Category","Amount","Notes"],
+    ...items.map(t=>[
+      t.transaction_date,
+      t.type,
+      t.title,
+      t.category,
+      t.amount,
+      t.notes||""
+    ])
+  ];
+
+  const csv=rows.map(row=>
+    row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
+  ).join("\r\n");
+
+  const blob=new Blob(["\uFEFF"+csv],{
+    type:"text/csv;charset=utf-8"
+  });
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download="thirteeneleven-money-diary.csv";
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+};
+
+/* SAVE REPORT AS PNG IMAGE */
+$("saveImage").onclick=()=>{
+
+  const items=getReportTransactions();
+
+  const income=sum(items,"income");
+  const expense=sum(items,"expense");
+  const balance=income-expense;
+
+  const mode=$("reportMode").value;
+
+  const period=mode==="year"
+    ? $("reportYear").value
+    : $("reportMonth").value;
+
+  const canvas=document.createElement("canvas");
+
+  const width=1100;
+  const rowHeight=65;
+  const startY=390;
+  const height=Math.max(
+    650,
+    startY+items.length*rowHeight+100
+  );
+
+  canvas.width=width;
+  canvas.height=height;
+
+  const ctx=canvas.getContext("2d");
+
+  ctx.fillStyle="#080d18";
+  ctx.fillRect(0,0,width,height);
+
+  ctx.fillStyle="#111b2d";
+  ctx.fillRect(35,35,width-70,height-70);
+
+  ctx.fillStyle="#0aadee";
+  ctx.fillRect(35,35,9,height-70);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 42px Arial";
+  ctx.fillText("THIRTEENELEVEN",75,105);
+
+  ctx.fillStyle="#0aadee";
+  ctx.fillText("MONEY DIARY",75,155);
+
+  ctx.fillStyle="#91a1b8";
+  ctx.font="22px Arial";
+  ctx.fillText("PERSONAL FINANCE REPORT",75,205);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 30px Arial";
+  ctx.fillText(
+    mode==="year"?"YEARLY REPORT":"MONTHLY REPORT",
+    75,270
+  );
+
+  ctx.fillStyle="#0aadee";
+  ctx.font="bold 25px Arial";
+  ctx.fillText("PERIOD: "+period,75,320);
+
+  ctx.fillStyle="#17243a";
+  ctx.fillRect(70,350,960,150);
+
+  ctx.font="bold 20px Arial";
+  ctx.fillStyle="#22c785";
+  ctx.fillText("TOTAL INCOME",95,395);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 25px Arial";
+  ctx.fillText(money(income),95,445);
+
+  ctx.fillStyle="#ff6174";
+  ctx.font="bold 20px Arial";
+  ctx.fillText("TOTAL EXPENSES",420,395);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 25px Arial";
+  ctx.fillText(money(expense),420,445);
+
+  ctx.fillStyle="#0aadee";
+  ctx.font="bold 20px Arial";
+  ctx.fillText("NET BALANCE",745,395);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 25px Arial";
+  ctx.fillText(money(balance),745,445);
+
+  let y=startY+110;
+
+  ctx.fillStyle="#0aadee";
+  ctx.font="bold 19px Arial";
+  ctx.fillText("DATE",85,y);
+  ctx.fillText("DESCRIPTION",260,y);
+  ctx.fillText("TYPE",650,y);
+  ctx.fillText("AMOUNT",800,y);
+
+  y+=35;
+
+  ctx.font="18px Arial";
+
+  items.forEach(t=>{
+
+    if(y>height-100)return;
+
+    ctx.fillStyle="#25354e";
+    ctx.fillRect(75,y-25,950,1);
+
+    ctx.fillStyle="#ffffff";
+    ctx.fillText(
+      String(t.transaction_date).slice(0,10),
+      85,y+10
+    );
+
+    let title=String(t.title||"");
+    if(title.length>28)title=title.slice(0,25)+"...";
+
+    ctx.fillText(title,260,y+10);
+
+    ctx.fillStyle=t.type==="income"?"#22c785":"#ff6174";
+    ctx.fillText(t.type.toUpperCase(),650,y+10);
+
+    ctx.fillStyle="#ffffff";
+    ctx.fillText(money(t.amount),800,y+10);
+
+    y+=rowHeight;
+
+  });
+
+  ctx.fillStyle="#91a1b8";
+  ctx.font="17px Arial";
+
+  ctx.fillText(
+    "Generated by THIRTEENELEVEN MONEY DIARY",
+    75,height-55
+  );
+
+  canvas.toBlob(blob=>{
+
+    if(!blob){
+      alert("Image could not be created. Please try again.");
+      return;
+    }
+
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+
+    a.href=url;
+    a.download="thirteeneleven-report-"+period+".png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+
+    showMessage(
+      "exportMessage",
+      "Your report image has been generated."
+    );
+
+  },"image/png");
+
+};
+
+/* NAVIGATION */
 document.querySelectorAll("nav [data-page]").forEach(button=>{
+
   button.onclick=()=>{
-    document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+
+    document.querySelectorAll(".page")
+      .forEach(p=>p.classList.add("hidden"));
+
     $(button.dataset.page).classList.remove("hidden");
-    document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.remove("active"));
+
+    document.querySelectorAll("nav [data-page]")
+      .forEach(b=>b.classList.remove("active"));
+
     button.classList.add("active");
-    if(button.dataset.page==="reports") renderReport();
-    if(button.dataset.page==="history") renderHistory();
+
+    if(button.dataset.page==="reports")renderReport();
+    if(button.dataset.page==="history")renderHistory();
+
   };
+
 });
 
+/* RESTORE LOGIN SESSION */
 (async()=>{
+
   const {data}=await db.auth.getSession();
-  if(data.session) {
+
+  if(data.session){
     currentUser=data.session.user;
     showApp();
-  } else {
+  }else{
     showAuth();
   }
+
   db.auth.onAuthStateChange((_event,session)=>{
-    if(session && !currentUser) {
+
+    if(session&&!currentUser){
       currentUser=session.user;
       showApp();
-    } else if(!session && currentUser) {
+    }else if(!session&&currentUser){
       currentUser=null;
       showAuth();
     }
+
   });
+
 })();
 </script>
+
 </body>
 </html>
