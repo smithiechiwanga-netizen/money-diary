@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Money Diary.Ben K</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --bg:#0b1120; --panel:#151f32; --blue:#0aadee;
+  --text:#f4f7fb; --muted:#9ba9bd; --green:#22c785;
+  --red:#ff6174; --border:#28364c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:#111b2c;padding:20px;
+border-bottom:1px solid var(--border)}
+.container{width:min(1100px,94%);margin:auto}
+.brand{font-size:22px;font-weight:bold}
+.brand span{color:var(--blue)}
+.subtitle{color:var(--muted);font-size:12px;margin-top:6px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+nav button,.secondary{background:#202d42;color:white;
+border:1px solid var(--border);padding:10px 15px;border-radius:8px}
+nav button.active,.primary{background:var(--blue);
+color:#061522;border:0;font-weight:bold}
+main{padding:24px 0 50px}
+h2{font-size:21px;margin:0 0 18px}
+h3{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);padding:19px;border:1px solid var(--border);
+border-radius:13px;margin-bottom:15px}
+.stat-label{color:var(--muted);font-size:13px}
+.stat{font-size:25px;font-weight:bold;margin-top:12px;overflow-wrap:anywhere}
+.green{color:var(--green)} .red{color:var(--red)}
+.blue{color:var(--blue)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+input,select{width:100%;background:#0d1728;color:white;
+border:1px solid var(--border);padding:13px;border-radius:8px;
+outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.field{margin-bottom:14px}
+.primary{padding:13px 18px;border-radius:8px;width:100%}
+.secondary{padding:9px 12px}
+.transaction{display:flex;justify-content:space-between;gap:12px;
+align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.transaction:last-child{border:0}
+.transaction small{display:block;color:var(--muted);margin-top:5px}
+.amount{font-weight:bold;white-space:nowrap}
+.hidden{display:none!important}
+.notice{padding:12px;border-radius:8px;background:#172c40;
+color:#b8e8ff;font-size:13px;margin-bottom:15px}
+#message{margin:12px 0;font-size:13px;line-height:1.5}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.auth{max-width:420px;margin:55px auto}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:650px){
+.grid{grid-template-columns:1fr 1fr}
+.form-grid{grid-template-columns:1fr}
+.stat{font-size:20px}
+.transaction{align-items:flex-start}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+  <div class="brand">MONEY <span>DIARY</span></div>
+  <div class="subtitle">BEN K · PERSONAL FINANCE MANAGER</div>
+  <nav id="navigation" class="hidden">
+    <button class="active" data-page="dashboard">Dashboard</button>
+    <button data-page="add">Add transaction</button>
+    <button data-page="history">History</button>
+    <button data-page="reports">Reports</button>
+    <button id="logout" class="secondary">Logout</button>
+  </nav>
+</div>
+</header>
+
+<main class="container">
+
+<section id="authPage" class="auth card">
+  <h2>Welcome to Money Diary</h2>
+  <p class="subtitle">Manage your money. Understand your progress.</p>
+  <div id="authMessage"></div>
+  <div class="field">
+    <label>Email address</label>
+    <input id="email" type="email" placeholder="Your email address">
+  </div>
+  <div class="field">
+    <label>Password</label>
+    <input id="password" type="password" placeholder="At least 6 characters">
+  </div>
+  <button class="primary" id="login">Login</button>
+  <button class="secondary" id="signup" style="width:100%;margin-top:10px">
+    Create account
+  </button>
+  <p class="subtitle">Your financial records are protected by your account.</p>
+</section>
+
+<section id="appPage" class="hidden">
+
+<div id="dashboard" class="page">
+  <h2>Financial Overview</h2>
+  <div class="notice">Welcome to your personal Money Diary. All amounts are in Malawi Kwacha (MWK).</div>
+  <div class="grid">
+    <div class="card">
+      <div class="stat-label">Total Income</div>
+      <div class="stat green" id="incomeTotal">MWK 0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Total Expenses</div>
+      <div class="stat red" id="expenseTotal">MWK 0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Remaining Balance</div>
+      <div class="stat blue" id="balanceTotal">MWK 0</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>This Month</h3>
+    <div class="stat blue" id="monthBalance">MWK 0</div>
+    <p class="subtitle">Income minus expenses recorded this month</p>
+  </div>
+  <div class="card">
+    <h3>Recent Transactions</h3>
+    <div id="recentTransactions"></div>
+  </div>
+</div>
+
+<div id="add" class="page hidden">
+  <h2>Add Transaction</h2>
+  <div class="card">
+    <div id="transactionMessage"></div>
+    <form id="transactionForm">
+      <div class="form-grid">
+        <div class="field">
+          <label>Transaction type</label>
+          <select id="type" required>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Amount (MWK)</label>
+          <input id="amount" type="number" min="0.01" step="0.01" required placeholder="e.g. 50000">
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <input id="title" maxlength="100" required placeholder="e.g. Video editing job">
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="category" required>
+            <option>Business</option>
+            <option>Salary</option>
+            <option>Photography</option>
+            <option>Videography</option>
+            <option>Freelance</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Rent</option>
+            <option>Shopping</option>
+            <option>Utilities</option>
+            <option>Entertainment</option>
+            <option>Health</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input id="date" type="date" required>
+        </div>
+        <div class="field">
+          <label>Notes (optional)</label>
+          <input id="notes" maxlength="500" placeholder="Additional details">
+        </div>
+      </div>
+      <button class="primary" type="submit" id="saveTransaction">Save transaction</button>
+    </form>
+  </div>
+</div>
+
+<div id="history" class="page hidden">
+  <h2>Transaction History</h2>
+  <div class="card">
+    <div class="field">
+      <label>Search transactions</label>
+      <input id="search" placeholder="Search description or category">
+    </div>
+    <div class="field">
+      <label>Filter type</label>
+      <select id="filter">
+        <option value="all">All transactions</option>
+        <option value="income">Income only</option>
+        <option value="expense">Expenses only</option>
+      </select>
+    </div>
+    <div id="allTransactions"></div>
+  </div>
+</div>
+
+<div id="reports" class="page hidden">
+  <h2>Financial Reports</h2>
+  <div class="card">
+    <label>Select month</label>
+    <input type="month" id="reportMonth">
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="stat-label">Monthly Income</div>
+      <div class="stat green" id="reportIncome">MWK 0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Monthly Expenses</div>
+      <div class="stat red" id="reportExpense">MWK 0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Net Balance</div>
+      <div class="stat blue" id="reportBalance">MWK 0</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Export your records</h3>
+    <p class="subtitle">Download your transactions as a CSV spreadsheet.</p>
+    <button class="primary" id="export">Download CSV</button>
+  </div>
+</div>
+
+</section>
+</main>
+
+<footer>Money Diary.Ben K · Your money, your records.</footer>
+
+<script>
+const SUPABASE_URL = "https://bgqkboznintfdsaahxdl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_BvqTZzzzVAqzKTNxOHK-pA_uxuAWVxo";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let transactions = [];
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+const money = n => "MWK " + Number(n || 0).toLocaleString("en-US", {
+  maximumFractionDigits:2
+});
+
+function today() {
+  const d = new Date();
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")].join("-");
+}
+function currentMonth() {
+  return today().slice(0,7);
+}
+function showMessage(id,text,error=false) {
+  $(id).textContent = text;
+  $(id).style.color = error ? "#ff8290" : "#22c785";
+}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function sum(items,type) {
+  return items.filter(t=>t.type===type)
+    .reduce((total,t)=>total+Number(t.amount),0);
+}
+function showAuth() {
+  $("authPage").classList.remove("hidden");
+  $("appPage").classList.add("hidden");
+  $("navigation").classList.add("hidden");
+}
+function showApp() {
+  $("authPage").classList.add("hidden");
+  $("appPage").classList.remove("hidden");
+  $("navigation").classList.remove("hidden");
+  $("date").value=today();
+  $("reportMonth").value=currentMonth();
+  loadTransactions();
+}
+async function authenticate(action) {
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email || password.length<6) {
+    showMessage("authMessage","Enter a valid email and password of at least 6 characters.",true);
+    return;
+  }
+  showMessage("authMessage","Please wait...");
+  try {
+    const result=action==="signup"
+      ? await db.auth.signUp({email,password})
+      : await db.auth.signInWithPassword({email,password});
+    if(result.error) throw result.error;
+    if(action==="signup" && !result.data.session) {
+      showMessage("authMessage","Account created. Check your email to confirm your account before logging in.");
+      return;
+    }
+    currentUser=result.data.user;
+    showApp();
+  } catch(e) {
+    showMessage("authMessage",e.message,true);
+  }
+}
+$("login").onclick=()=>authenticate("login");
+$("signup").onclick=()=>authenticate("signup");
+
+$("logout").onclick=async()=>{
+  await db.auth.signOut();
+  currentUser=null;
+  transactions=[];
+  showAuth();
+};
+
+async function loadTransactions() {
+  if(!currentUser) return;
+  const {data,error}=await db.from("transactions")
+    .select("*").order("transaction_date",{ascending:false})
+    .order("created_at",{ascending:false});
+  if(error) {
+    alert("Could not load transactions: "+error.message);
+    return;
+  }
+  transactions=data||[];
+  render();
+}
+function transactionHTML(t) {
+  const sign=t.type==="income"?"+":"−";
+  const color=t.type==="income"?"green":"red";
+  return `<div class="transaction">
+    <div><strong>${escapeHTML(t.title)}</strong>
+    <small>${escapeHTML(t.category)} · ${escapeHTML(t.transaction_date)}</small>
+    </div>
+    <div style="text-align:right">
+    <div class="amount ${color}">${sign}${money(t.amount)}</div>
+    <button class="secondary" style="margin-top:7px"
+    onclick="deleteTransaction('${t.id}')">Delete</button>
+    </div></div>`;
+}
+function render() {
+  const income=sum(transactions,"income");
+  const expense=sum(transactions,"expense");
+  $("incomeTotal").textContent=money(income);
+  $("expenseTotal").textContent=money(expense);
+  $("balanceTotal").textContent=money(income-expense);
+
+  const month=transactions.filter(t=>t.transaction_date.startsWith(currentMonth()));
+  $("monthBalance").textContent=money(sum(month,"income")-sum(month,"expense"));
+
+  $("recentTransactions").innerHTML=transactions.length
+    ? transactions.slice(0,5).map(transactionHTML).join("")
+    : '<div class="empty">No transactions yet. Start by recording your first income or expense.</div>';
+
+  renderHistory();
+  renderReport();
+}
+async function deleteTransaction(id) {
+  if(!confirm("Delete this transaction permanently?")) return;
+  const {error}=await db.from("transactions").delete().eq("id",id);
+  if(error) {
+    alert(error.message);
+    return;
+  }
+  await loadTransactions();
+}
+window.deleteTransaction=deleteTransaction;
+
+$("transactionForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!currentUser) return;
+  const button=$("saveTransaction");
+  button.disabled=true;
+  button.textContent="Saving...";
+  const record={
+    user_id:currentUser.id,
+    type:$("type").value,
+    amount:Number($("amount").value),
+    title:$("title").value.trim(),
+    category:$("category").value,
+    transaction_date:$("date").value,
+    notes:$("notes").value.trim() || null
+  };
+  try {
+    const {error}=await db.from("transactions").insert(record);
+    if(error) throw error;
+    showMessage("transactionMessage","Transaction saved successfully!");
+    $("transactionForm").reset();
+    $("date").value=today();
+    await loadTransactions();
+  } catch(err) {
+    showMessage("transactionMessage",err.message,true);
+  } finally {
+    button.disabled=false;
+    button.textContent="Save transaction";
+  }
+};
+
+function renderHistory() {
+  const q=$("search").value.toLowerCase();
+  const type=$("filter").value;
+  const filtered=transactions.filter(t=>
+    (type==="all"||t.type===type) &&
+    (t.title.toLowerCase().includes(q)||t.category.toLowerCase().includes(q))
+  );
+  $("allTransactions").innerHTML=filtered.length
+    ? filtered.map(transactionHTML).join("")
+    : '<div class="empty">No matching transactions found.</div>';
+}
+function renderReport() {
+  const month=$("reportMonth").value || currentMonth();
+  const items=transactions.filter(t=>t.transaction_date.startsWith(month));
+  const income=sum(items,"income");
+  const expense=sum(items,"expense");
+  $("reportIncome").textContent=money(income);
+  $("reportExpense").textContent=money(expense);
+  $("reportBalance").textContent=money(income-expense);
+}
+$("search").oninput=renderHistory;
+$("filter").onchange=renderHistory;
+$("reportMonth").onchange=renderReport;
+
+$("export").onclick=()=>{
+  const rows=[["Date","Type","Description","Category","Amount","Notes"],
+    ...transactions.map(t=>[
+      t.transaction_date,t.type,t.title,t.category,t.amount,t.notes||""
+    ])];
+  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="money-diary-transactions.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.querySelectorAll("nav [data-page]").forEach(button=>{
+  button.onclick=()=>{
+    document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+    $(button.dataset.page).classList.remove("hidden");
+    document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    if(button.dataset.page==="reports") renderReport();
+    if(button.dataset.page==="history") renderHistory();
+  };
+});
+
+(async()=>{
+  const {data}=await db.auth.getSession();
+  if(data.session) {
+    currentUser=data.session.user;
+    showApp();
+  } else {
+    showAuth();
+  }
+  db.auth.onAuthStateChange((_event,session)=>{
+    if(session && !currentUser) {
+      currentUser=session.user;
+      showApp();
+    } else if(!session && currentUser) {
+      currentUser=null;
+      showAuth();
+    }
+  });
+})();
+</script>
+</body>
+</html>
